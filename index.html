@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoPWA UTXJ</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8z"/></svg>
+        <span>GeoPWA · UTXJ</span>
+      </div>
+      <h1>¿Dónde estás <em>ahora mismo</em>?</h1>
+      <p class="lead">Una mini PWA que lee el GPS de tu dispositivo y lo dibuja en un mapa interactivo.</p>
+      <div class="actions">
+        <button id="btn-ubicar" class="btn primary">Obtener ubicación</button>
+        <button id="btn-seguir" class="btn">Seguir movimiento</button>
+        <button id="btn-vibrar" class="btn ghost" hidden>Vibrar</button>
+      </div>
+      <p id="estado" class="status" data-state="idle"><span class="dot"></span><span id="estado-texto">Esperando coordenadas...</span></p>
+    </header>
+
+    <section class="stats" aria-label="Coordenadas">
+      <article class="card"><h2>Latitud</h2><p id="lat">—</p></article>
+      <article class="card"><h2>Longitud</h2><p id="lng">—</p></article>
+      <article class="card"><h2>Precisión</h2><p id="precision">—</p></article>
+    </section>
+
+    <section class="map-card">
+      <div id="mapa"></div>
+    </section>
+
+    <footer>Datos de mapa © OpenStreetMap · Leaflet</footer>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
